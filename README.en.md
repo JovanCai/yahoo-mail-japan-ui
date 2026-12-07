@@ -33,7 +33,7 @@ A userscript that gives Yahoo! Mail Japan (desktop web, `mail.yahoo.co.jp`) a cl
 - 6 accent colors, each readable with white text
 - Density: comfortable / compact
 - Toggles: hide ads, hide header promos, round avatars, new icons
-- UI language: 日本語 / 中文 / English, follows the browser by default
+- UI language: 日本語 / 中文 / English / same as browser (Japanese by default)
 
 ## How it works
 

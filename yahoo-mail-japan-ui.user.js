@@ -4,7 +4,7 @@
 // @name:zh-CN   Yahoo!メール 新设计：去广告 + 现代界面 + 深色模式
 // @name:en      Yahoo! Mail Japan Redesign: no ads, modern UI, dark mode
 // @namespace    https://github.com/JovanCai/yahoo-mail-japan-ui
-// @version      1.1.0
+// @version      1.1.1
 // @description  Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:ja Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:zh-CN 把雅虎日本邮箱（mail.yahoo.co.jp）重新设计：去掉列表顶部、右侧栏、阅读区和顶栏的所有广告与推广，换成干净的现代界面和线性图标，支持深色模式、6 种强调色和两种密度，文字对比度达到 WCAG AA。
@@ -39,7 +39,7 @@
     hidePromo: true,     // 隐藏顶栏的推广文字、积分、网页搜索
     avatars: true,       // 发件人图标显示成圆形头像
     icons: true,         // 换成新的线性图标
-    lang: 'auto',        // auto | zh | ja | en
+    lang: 'ja',          // ja | zh | en | browser（跟随浏览器）
   };
   // 都保证白字对比度 ≥ 4.5:1
   const ACCENTS = {
@@ -55,6 +55,8 @@
   const gmSet = (k, v) => { try { if (typeof GM_setValue === 'function') GM_setValue(k, v); } catch (e) { /* ignore */ } };
   const settings = Object.assign({}, DEFAULTS, gmGet(STORE_KEY, {}) || {});
   if (!ACCENTS[settings.accent]) settings.accent = DEFAULTS.accent;
+  // 1.1.0 及以前默认是 auto（跟随浏览器），Yahoo!メール 本身是日语界面，改为默认日语
+  if (settings.lang === 'auto') settings.lang = 'ja';
   const save = () => gmSet(STORE_KEY, Object.assign({}, settings));
 
   /* ------------------------------------------------------------------ */
@@ -65,23 +67,23 @@
       title: '界面设置', theme: '主题', auto: '跟随系统', light: '浅色', dark: '深色',
       accent: '强调色', density: '密度', comfy: '舒适', compact: '紧凑',
       hideAds: '隐藏广告', hidePromo: '隐藏顶栏推广和网页搜索', avatars: '圆形头像', icons: '新图标',
-      lang: '语言', reset: '恢复默认', close: '关闭', menu: '界面设置', open: '界面设置',
+      lang: '语言', browserLang: '跟随浏览器', reset: '恢复默认', close: '关闭', menu: '界面设置', open: '界面设置',
     },
     ja: {
-      title: '表示設定', theme: 'テーマ', auto: 'システムに合わせる', light: 'ライト', dark: 'ダーク',
+      title: '表示設定', theme: 'テーマ', auto: '自動', light: 'ライト', dark: 'ダーク',
       accent: 'アクセントカラー', density: '表示密度', comfy: 'ゆったり', compact: 'コンパクト',
       hideAds: '広告を非表示', hidePromo: 'ヘッダーのPRとウェブ検索を非表示', avatars: '差出人アイコンを丸く表示', icons: '新しいアイコン',
-      lang: '言語', reset: '初期設定に戻す', close: '閉じる', menu: '表示設定', open: '表示設定',
+      lang: '言語', browserLang: 'ブラウザに合わせる', reset: '初期設定に戻す', close: '閉じる', menu: '表示設定', open: '表示設定',
     },
     en: {
       title: 'Appearance', theme: 'Theme', auto: 'System', light: 'Light', dark: 'Dark',
       accent: 'Accent color', density: 'Density', comfy: 'Comfortable', compact: 'Compact',
       hideAds: 'Hide ads', hidePromo: 'Hide header promos and web search', avatars: 'Round sender icons', icons: 'New icons',
-      lang: 'Language', reset: 'Reset', close: 'Close', menu: 'Appearance settings', open: 'Appearance',
+      lang: 'Language', browserLang: 'Same as browser', reset: 'Reset', close: 'Close', menu: 'Appearance settings', open: 'Appearance',
     },
   };
   const pickLang = () => {
-    if (settings.lang !== 'auto' && I18N[settings.lang]) return settings.lang;
+    if (settings.lang !== 'browser' && I18N[settings.lang]) return settings.lang;
     const l = (navigator.language || 'ja').toLowerCase();
     if (l.startsWith('zh')) return 'zh';
     if (l.startsWith('ja')) return 'ja';
@@ -527,7 +529,7 @@ html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !i
 #ymx-panel .ymx-row{ margin:0 0 14px; }
 #ymx-panel .ymx-lbl{ font-size:12px; color:var(--y-muted); margin-bottom:6px; font-weight:600; }
 #ymx-panel .ymx-seg{ display:flex; background:var(--y-hover); border-radius:10px; padding:3px; gap:2px; }
-#ymx-panel .ymx-seg button{ flex:1; border:0; background:transparent; color:var(--y-text-2); border-radius:8px; padding:6px 4px; cursor:pointer; font:inherit; font-size:12px; }
+#ymx-panel .ymx-seg button{ flex:1 1 0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border:0; background:transparent; color:var(--y-text-2); border-radius:8px; padding:6px 4px; cursor:pointer; font:inherit; font-size:12px; }
 #ymx-panel .ymx-seg button[aria-pressed="true"]{ background:var(--y-surface); color:var(--y-text); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.1); }
 #ymx-panel .ymx-sw{ display:flex; gap:10px; }
 #ymx-panel .ymx-sw button{ width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; outline-offset:2px; }
@@ -782,7 +784,7 @@ html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !i
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) panel.hidden = true; });
     }
     const langSel = h('select', { onchange: (e) => update({ lang: e.target.value }) },
-      ...[['auto', 'Auto'], ['zh', '中文'], ['ja', '日本語'], ['en', 'English']].map(([v, l]) => {
+      ...[['ja', '日本語'], ['zh', '中文'], ['en', 'English'], ['browser', t('browserLang')]].map(([v, l]) => {
         const o = h('option', { value: v }, l);
         if (settings.lang === v) o.selected = true;
         return o;
