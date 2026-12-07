@@ -4,7 +4,7 @@
 // @name:zh-CN   Yahoo!メール 新设计：去广告 + 现代界面 + 深色模式
 // @name:en      Yahoo! Mail Japan Redesign: no ads, modern UI, dark mode
 // @namespace    https://github.com/JovanCai/yahoo-mail-japan-ui
-// @version      1.3.1
+// @version      1.3.2
 // @description  Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:ja Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:zh-CN 把雅虎日本邮箱（mail.yahoo.co.jp）重新设计：去掉列表顶部、右侧栏、阅读区和顶栏的所有广告与推广，换成干净的现代界面和线性图标，支持深色模式、6 种强调色和两种密度，文字对比度达到 WCAG AA。
@@ -438,6 +438,38 @@ html[data-ymx-promo="hide"] .ymx-subbar.ymx-moved{ display:none !important; }
 .ymx-sidebar [data-cy="mailAddressLabel"]{ color:var(--y-muted) !important; font-size:12px; }
 .ymx-sidebar a{ color:var(--y-muted) !important; }
 
+/* 侧栏收起：图标栏 */
+.ymx-sidebar-outer > button[title^="フォルダー一覧"]{
+  left:100% !important; right:auto !important; background:var(--y-surface) !important; color:var(--y-text-2) !important;
+  border:1px solid var(--y-border) !important; border-left:0 !important; border-radius:0 8px 8px 0 !important;
+}
+.ymx-sidebar-outer > button[title^="フォルダー一覧"]:hover{ color:var(--y-text) !important; background:var(--y-hover) !important; }
+.ymx-sidebar-outer > button[title^="フォルダー一覧"] svg, .ymx-sidebar-outer > button[title^="フォルダー一覧"] svg *{ fill:currentColor !important; }
+.ymx-sidebar.ymx-collapsed{ width:56px !important; }
+.mainArea.ymx-flyover{ margin-left:var(--ymx-fly-ml,-184px) !important; }
+.ymx-sidebar-outer.ymx-fly{ box-shadow:6px 0 24px rgba(0,0,0,.14); border-radius:0 14px 14px 0; }
+.ymx-sidebar-outer.ymx-fly > .ymx-sidebar{ border-radius:0 14px 14px 0; }
+.ymx-sidebar.ymx-collapsed > *{ width:100% !important; box-sizing:border-box; }
+.ymx-sidebar.ymx-collapsed [data-cy="mailCompose"]{ display:flex !important; justify-content:center; padding:12px 0 10px !important; }
+.ymx-sidebar.ymx-collapsed [data-cy="composeButton"]{ width:40px !important; height:40px !important; padding:0 !important; border-radius:12px !important; justify-content:center !important; }
+.ymx-sidebar.ymx-collapsed [data-cy="composeButton"]::before{ margin:0 !important; }
+.ymx-sidebar.ymx-collapsed ul, .ymx-sidebar.ymx-collapsed ul > div, .ymx-sidebar.ymx-collapsed > div > div{ width:100% !important; margin-left:0 !important; margin-right:0 !important; }
+.ymx-sidebar.ymx-collapsed li{
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  width:40px !important; height:36px !important; margin:2px auto !important; padding:0 !important;
+  border-radius:10px !important; box-sizing:border-box; position:relative;
+}
+.ymx-sidebar.ymx-collapsed li:hover{ background:var(--y-hover) !important; }
+.ymx-sidebar.ymx-collapsed li > label, .ymx-sidebar.ymx-collapsed li > button{
+  flex:none !important; width:auto !important; height:auto !important; margin:0 !important; padding:0 !important;
+  display:flex !important; align-items:center; justify-content:center; --ymx-icm:0px;
+}
+.ymx-sidebar.ymx-collapsed li > button{ background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--y-text-2) !important; }
+.ymx-sidebar.ymx-collapsed li > label > svg, .ymx-sidebar.ymx-collapsed li > svg{ margin:0 !important; }
+.ymx-sidebar.ymx-collapsed li::before, .ymx-sidebar.ymx-collapsed li > *::before{ margin:0 !important; }
+.ymx-sidebar.ymx-collapsed li > span[class]:empty{ position:absolute !important; top:5px !important; right:7px !important; left:auto !important; width:8px !important; height:8px !important; border-radius:50% !important; background:var(--y-accent) !important; box-shadow:0 0 0 2px var(--y-bg); }
+html[data-ymx-icons="on"] .ymx-sidebar.ymx-collapsed li[data-ymx-icon]::before{ color:var(--y-text-2); }
+
 /* ---------- 工具栏 ---------- */
 .ymx-toolbar{ background:var(--y-bg) !important; border:0 !important; }
 .ymx-toolbar [data-cy="toolBarMailSearchBoxInput"]{ background:transparent !important; color:var(--y-text) !important; }
@@ -718,14 +750,29 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
   const mark = (el, cls) => { if (el && !el.classList.contains(cls)) el.classList.add(cls); };
   const toggle = (el, cls, on) => { if (el && el.classList.contains(cls) !== on) el.classList.toggle(cls, on); };
 
+  const RAIL_W = 56; // 侧栏收起后的图标栏宽度，和 CSS 一致
   const tagLayout = () => {
+    // 侧栏收起时没有 #switchTab，React 还会重写 className，所以每次按「メール作成」的外层重新找
     const tab = document.getElementById('switchTab');
-    if (tab) {
-      const sb = tab.parentElement;
+    const anchor = tab || document.querySelector('[data-cy="mailCompose"]');
+    if (anchor) {
+      const sb = anchor.parentElement;
       mark(sb, 'ymx-sidebar');
       mark(sb && sb.parentElement, 'ymx-sidebar-outer');
+      toggle(sb, 'ymx-collapsed', !tab);
     }
     const mainArea = document.querySelector('.mainArea');
+    const outer = document.querySelector('.ymx-sidebar-outer');
+    if (mainArea && outer) {
+      // 收起状态下悬停/点文件夹会临时展开成浮层：Yahoo 给正文区 margin-left = 32 - 240。
+      // 我们的图标栏是 56px，按实际宽度重新算，避免正文区钻到浮层下面
+      const ow = outer.getBoundingClientRect().width;
+      const fly = !!tab && ow > RAIL_W + 8 && mainArea.getBoundingClientRect().left < outer.getBoundingClientRect().right - 4;
+      toggle(outer, 'ymx-fly', fly);
+      toggle(mainArea, 'ymx-flyover', fly);
+      const mv = `${Math.round(RAIL_W - ow)}px`;
+      if (fly && mainArea.style.getPropertyValue('--ymx-fly-ml') !== mv) mainArea.style.setProperty('--ymx-fly-ml', mv);
+    }
     if (mainArea) {
       mark(mainArea.firstElementChild, 'ymx-toolbar');
       const mc = mainArea.querySelector(':scope > .mainColumn');
@@ -761,10 +808,13 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
       if (svg) {
         const w = svg.getAttribute('width') || svg.getBoundingClientRect().width || 18;
         host.style.setProperty('--ymx-ic', `${parseFloat(w)}px`);
-        const mr = getComputedStyle(svg).marginRight;
-        if (mr && mr !== '0px') host.style.setProperty('--ymx-icm', mr);
       }
       host.dataset.ymxIcon = name;
+    }
+    // 图标和文字的间距跟着原图标走（侧栏收起/展开时 Yahoo 会改这个 margin）
+    if (svg) {
+      const mr = getComputedStyle(svg).marginRight || '0px';
+      if (host.style.getPropertyValue('--ymx-icm') !== mr) host.style.setProperty('--ymx-icm', mr);
     }
     if (svg && !svg.classList.contains('ymx-orig-icon')) svg.classList.add('ymx-orig-icon');
   };
@@ -844,6 +894,8 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
         const hit = BUTTON_ICON.find(([re]) => re.test(b.title));
         if (hit) setIcon(b, svg, hit[1]);
       });
+      // 收起时个人文件夹只剩一个直接放在 li 里的图标
+      sb.querySelectorAll('li > svg:not(.ymx-orig-icon)').forEach((svg) => setIcon(svg.parentElement, svg, 'folder'));
       const comp = sb.querySelector('[data-cy="composeButton"]');
       if (comp) setIcon(comp, comp.querySelector(':scope > svg'), 'pencil');
     }
