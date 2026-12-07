@@ -4,7 +4,7 @@
 // @name:zh-CN   Yahoo!メール 新设计：去广告 + 现代界面 + 深色模式
 // @name:en      Yahoo! Mail Japan Redesign: no ads, modern UI, dark mode
 // @namespace    https://github.com/JovanCai/yahoo-mail-japan-ui
-// @version      1.3.0
+// @version      1.3.1
 // @description  Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:ja Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:zh-CN 把雅虎日本邮箱（mail.yahoo.co.jp）重新设计：去掉列表顶部、右侧栏、阅读区和顶栏的所有广告与推广，换成干净的现代界面和线性图标，支持深色模式、6 种强调色和两种密度，文字对比度达到 WCAG AA。
@@ -181,9 +181,11 @@
   let classFw = new Map();
   let ruleCount = -1;
 
+  // 只读 Yahoo 自己的 styled-components 样式表（<style data-styled>），
+  // 不读本脚本或其他扩展加的样式，否则会把重映射后的颜色当成原色
   const styledSheets = () => [...document.styleSheets].filter((s) => {
     const n = s.ownerNode;
-    if (!n || n.id === 'ymx-base' || n.id === 'ymx-remap') return false;
+    if (!n || n.nodeName !== 'STYLE' || !n.hasAttribute('data-styled')) return false;
     try { return !!s.cssRules; } catch (e) { return false; }
   });
 
@@ -461,9 +463,10 @@ html[data-ymx-promo="hide"] .ymx-subbar.ymx-moved{ display:none !important; }
   background:var(--y-surface) !important; border-radius:var(--y-radius) !important;
   box-shadow:var(--y-shadow) !important; border:1px solid var(--y-border) !important;
 }
-/* 往下读正文时，列表卡片停住，只露出当前邮件那一行（位置由脚本计算） */
-.ymx-listcard.ymx-stick{ position:sticky !important; z-index:6; }
-.ymx-listcard.ymx-stuck{ box-shadow:0 8px 22px rgba(15,23,42,.14), 0 1px 0 var(--y-border) !important; }
+/* 往下读正文时，列表卡片停在当前邮件那一行，正文盖住后面的邮件（top 和 clip-path 由脚本计算） */
+/* z-index 只要盖过下面的正文就行；写信界面（composeTab）是 z-index:3，不能比它高 */
+.ymx-listcard.ymx-stick{ position:sticky !important; z-index:1; }
+.ymx-listcard.ymx-stuck tr.ymx-sel{ box-shadow:0 1px 0 var(--y-border), 0 6px 14px -6px rgba(15,23,42,.25) !important; }
 /* 注意：卡片上不能加 overflow:hidden。它们是 flex 子元素，加了以后最小高度变成 0，
    阅读区会被压扁、正文滚动不了。圆角靠内部背景透明来保证。 */
 [data-cy="mailPreviewArea"] > article{ background:transparent !important; }
@@ -587,6 +590,24 @@ html[data-ymx-icons="on"] .ymx-menu .ymx-menu-item[data-ymx-icon="blank"]::befor
   color:var(--y-muted) !important; background:var(--y-surface-2) !important;
   border:1px solid var(--y-border) !important; border-radius:5px; white-space:nowrap;
 }
+
+/* ---------- 写信 / 回信的标签栏 ---------- */
+[data-cy="composeTab"] > ul > li{
+  display:inline-flex !important; align-items:center !important; gap:8px; height:32px !important;
+  padding:0 6px 0 12px !important; border-radius:10px 10px 0 0 !important;
+  background:var(--y-surface) !important; border:1px solid var(--y-border) !important; border-bottom:0 !important;
+  font-weight:600; color:var(--y-text) !important; box-sizing:border-box;
+}
+[data-cy="composeTabCloseButton"]{
+  width:24px !important; height:24px !important; flex:none; padding:0 !important; margin:0 !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  border-radius:7px !important; background:var(--y-hover) !important; color:var(--y-text-2) !important;
+  border:1px solid var(--y-border) !important; cursor:pointer; transition:background .12s, color .12s;
+}
+[data-cy="composeTabCloseButton"] svg{ width:12px !important; height:12px !important; }
+[data-cy="composeTabCloseButton"] svg, [data-cy="composeTabCloseButton"] svg *{ fill:currentColor !important; }
+[data-cy="composeTabCloseButton"]:hover{ background:#e5484d !important; border-color:#e5484d !important; color:#fff !important; }
+[data-cy="composeTabCloseButton"]:focus-visible{ outline:2px solid var(--y-accent) !important; outline-offset:1px; }
 
 /* ---------- 弹窗 ---------- */
 html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !important; border-color:var(--y-border) !important; color:var(--y-text); }
@@ -931,41 +952,46 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
   /* 阅读时固定当前邮件行                                                  */
   /* ------------------------------------------------------------------ */
   // 「プレビュー：下（スクロール）」模式下，列表和正文在同一个滚动容器里。
-  // 往下滚时：先把列表内部滚到让当前邮件成为最后一行，再把列表卡片设成 sticky，
-  // top 取负值，卡片往上滚到只剩这一行时停住，正文从它下面继续滚。
-  const sticky = { scroller: null, card: null, row: null, docked: false };
+  // 列表卡片设成 sticky，top 取负值：往下滚时卡片上移，当前邮件那一行到顶就停住。
+  // 同时按正文顶部的位置，用 clip-path 实时裁掉卡片下半部分，
+  // 看起来就是正文往上推、逐行盖住后面的邮件，一直顶到当前邮件那一行下边。
+  // clip-path 不影响布局，被裁掉的部分也不再响应点击。
+  const sticky = { scroller: null, inner: null, card: null, row: null };
   const isScrollable = (el) => /^(auto|scroll)$/.test(getComputedStyle(el).overflowY);
 
-  const undock = () => {
+  const unstick = () => {
     const c = sticky.card;
     if (c) {
       c.classList.remove('ymx-stick', 'ymx-stuck');
       c.style.removeProperty('top');
+      c.style.removeProperty('clip-path');
     }
-    sticky.docked = false;
   };
 
-  const onOuterScroll = () => {
-    const { scroller: S, card, row } = sticky;
-    if (!S || !card || !row || !row.isConnected || !card.isConnected) return;
-    if (S.scrollTop <= 0) {
-      sticky.docked = false;
-      toggle(card, 'ymx-stuck', false);
-      return;
-    }
-    if (!sticky.docked) {
-      sticky.docked = true;
-      let inner = row.parentElement;
-      while (inner && inner !== card && !(isScrollable(inner) && inner.scrollHeight > inner.clientHeight + 1)) inner = inner.parentElement;
-      if (inner && isScrollable(inner)) {
-        inner.scrollTop += row.getBoundingClientRect().bottom - inner.getBoundingClientRect().bottom;
-      }
-      const offset = row.getBoundingClientRect().top - card.getBoundingClientRect().top;
-      card.style.setProperty('top', `${-Math.round(offset)}px`, 'important');
-      card.classList.add('ymx-stick');
-    }
-    const top = parseFloat(card.style.top) || 0;
-    toggle(card, 'ymx-stuck', card.getBoundingClientRect().top <= S.getBoundingClientRect().top + top + 1);
+  const updateSticky = () => {
+    const { card, row } = sticky;
+    if (!card || !row || !row.isConnected || !card.isConnected) return;
+    const preview = document.querySelector('[data-cy="mailPreviewArea"]');
+    if (!preview) return;
+    const cr = card.getBoundingClientRect();
+    const rr = row.getBoundingClientRect();
+    // 当前行在卡片里的位置（列表内部滚动时会变）
+    const offset = clamp(rr.top - cr.top, 0, Math.max(0, cr.height - rr.height));
+    card.style.setProperty('top', `${-Math.round(offset)}px`, 'important');
+    card.classList.add('ymx-stick');
+    // 正文顶部以下的部分裁掉，但最多裁到当前行的下边
+    const limit = Math.max(preview.getBoundingClientRect().top, rr.bottom);
+    const cut = Math.max(0, cr.bottom - limit);
+    if (cut > 0.5) card.style.setProperty('clip-path', `inset(0 -40px ${Math.round(cut)}px -40px)`, 'important');
+    else card.style.removeProperty('clip-path');
+    toggle(card, 'ymx-stuck', cut > 0.5);
+  };
+
+  const listen = (key, el) => {
+    if (sticky[key] === el) return;
+    if (sticky[key]) sticky[key].removeEventListener('scroll', updateSticky);
+    if (el) el.addEventListener('scroll', updateSticky, { passive: true });
+    sticky[key] = el;
   };
 
   const ensureSticky = () => {
@@ -978,21 +1004,18 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
       // 「右」模式（预览在列表旁边）不处理
       preview.getBoundingClientRect().left < card.getBoundingClientRect().right - 2;
     if (!ok) {
-      undock();
+      unstick();
       sticky.row = null;
       return;
     }
-    if (S !== sticky.scroller) {
-      if (sticky.scroller) sticky.scroller.removeEventListener('scroll', onOuterScroll);
-      S.addEventListener('scroll', onOuterScroll, { passive: true });
-      sticky.scroller = S;
-    }
-    if (card !== sticky.card) { undock(); sticky.card = card; }
-    if (row !== sticky.row) {
-      sticky.row = row;
-      undock();
-      if (S.scrollTop > 0) onOuterScroll();
-    }
+    if (card !== sticky.card) { unstick(); sticky.card = card; }
+    listen('scroller', S);
+    // 列表自己的滚动容器：在里面滚动时当前行的位置会变
+    let inner = row.parentElement;
+    while (inner && inner !== card && !isScrollable(inner)) inner = inner.parentElement;
+    listen('inner', inner && inner !== card ? inner : null);
+    sticky.row = row;
+    updateSticky();
   };
 
   /* ------------------------------------------------------------------ */
