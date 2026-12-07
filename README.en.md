@@ -24,6 +24,7 @@ A userscript that gives Yahoo! Mail Japan (desktop web, `mail.yahoo.co.jp`) a cl
 - Toolbar buttons get icons; Reply and its ▼ become one split button
 - Reply / Report / More menus get icons, roomier rows and shortcut key chips
 - The Move dialog's folder list gets icons and a clear selected state
+- While you scroll down through a message, the list scrolls up only until the open mail's row reaches the top, then that row stays pinned (preview "below, scrolling" mode; can be turned off)
 - Consistent font stack and slim scrollbars
 
 **Readability**
@@ -36,7 +37,7 @@ A userscript that gives Yahoo! Mail Japan (desktop web, `mail.yahoo.co.jp`) a cl
 - Theme: system / light / dark
 - 6 accent colors, each readable with white text
 - Density: comfortable / compact
-- Toggles: hide ads, hide header promos, round avatars, new icons
+- Toggles: hide ads, hide header promos, round avatars, new icons, pin the open mail while reading
 - UI language: 日本語 / 中文 / English / same as browser (Japanese by default)
 
 ## How it works

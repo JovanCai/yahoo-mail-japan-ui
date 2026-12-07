@@ -4,7 +4,7 @@
 // @name:zh-CN   Yahoo!メール 新设计：去广告 + 现代界面 + 深色模式
 // @name:en      Yahoo! Mail Japan Redesign: no ads, modern UI, dark mode
 // @namespace    https://github.com/JovanCai/yahoo-mail-japan-ui
-// @version      1.2.0
+// @version      1.3.0
 // @description  Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:ja Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:zh-CN 把雅虎日本邮箱（mail.yahoo.co.jp）重新设计：去掉列表顶部、右侧栏、阅读区和顶栏的所有广告与推广，换成干净的现代界面和线性图标，支持深色模式、6 种强调色和两种密度，文字对比度达到 WCAG AA。
@@ -39,6 +39,7 @@
     hidePromo: true,     // 隐藏顶栏的推广文字、积分、网页搜索
     avatars: true,       // 发件人图标显示成圆形头像
     icons: true,         // 换成新的线性图标
+    stickyRow: true,     // 往下读正文时，列表停在当前邮件那一行
     lang: 'ja',          // ja | zh | en | browser（跟随浏览器）
   };
   // 都保证白字对比度 ≥ 4.5:1
@@ -66,19 +67,19 @@
     zh: {
       title: '界面设置', theme: '主题', auto: '跟随系统', light: '浅色', dark: '深色',
       accent: '强调色', density: '密度', comfy: '舒适', compact: '紧凑',
-      hideAds: '隐藏广告', hidePromo: '隐藏顶栏推广和网页搜索', avatars: '圆形头像', icons: '新图标',
+      hideAds: '隐藏广告', hidePromo: '隐藏顶栏推广和网页搜索', avatars: '圆形头像', icons: '新图标', stickyRow: '阅读时固定当前邮件行',
       lang: '语言', browserLang: '跟随浏览器', reset: '恢复默认', close: '关闭', menu: '界面设置', open: '界面设置',
     },
     ja: {
       title: '表示設定', theme: 'テーマ', auto: '自動', light: 'ライト', dark: 'ダーク',
       accent: 'アクセントカラー', density: '表示密度', comfy: 'ゆったり', compact: 'コンパクト',
-      hideAds: '広告を非表示', hidePromo: 'ヘッダーのPRとウェブ検索を非表示', avatars: '差出人アイコンを丸く表示', icons: '新しいアイコン',
+      hideAds: '広告を非表示', hidePromo: 'ヘッダーのPRとウェブ検索を非表示', avatars: '差出人アイコンを丸く表示', icons: '新しいアイコン', stickyRow: '本文を読むとき選択中のメールを上に固定',
       lang: '言語', browserLang: 'ブラウザに合わせる', reset: '初期設定に戻す', close: '閉じる', menu: '表示設定', open: '表示設定',
     },
     en: {
       title: 'Appearance', theme: 'Theme', auto: 'System', light: 'Light', dark: 'Dark',
       accent: 'Accent color', density: 'Density', comfy: 'Comfortable', compact: 'Compact',
-      hideAds: 'Hide ads', hidePromo: 'Hide header promos and web search', avatars: 'Round sender icons', icons: 'New icons',
+      hideAds: 'Hide ads', hidePromo: 'Hide header promos and web search', avatars: 'Round sender icons', icons: 'New icons', stickyRow: 'Pin the open mail while reading',
       lang: 'Language', browserLang: 'Same as browser', reset: 'Reset', close: 'Close', menu: 'Appearance settings', open: 'Appearance',
     },
   };
@@ -460,6 +461,9 @@ html[data-ymx-promo="hide"] .ymx-subbar.ymx-moved{ display:none !important; }
   background:var(--y-surface) !important; border-radius:var(--y-radius) !important;
   box-shadow:var(--y-shadow) !important; border:1px solid var(--y-border) !important;
 }
+/* 往下读正文时，列表卡片停住，只露出当前邮件那一行（位置由脚本计算） */
+.ymx-listcard.ymx-stick{ position:sticky !important; z-index:6; }
+.ymx-listcard.ymx-stuck{ box-shadow:0 8px 22px rgba(15,23,42,.14), 0 1px 0 var(--y-border) !important; }
 /* 注意：卡片上不能加 overflow:hidden。它们是 flex 子元素，加了以后最小高度变成 0，
    阅读区会被压扁、正文滚动不了。圆角靠内部背景透明来保证。 */
 [data-cy="mailPreviewArea"] > article{ background:transparent !important; }
@@ -922,6 +926,75 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
     });
   };
 
+
+  /* ------------------------------------------------------------------ */
+  /* 阅读时固定当前邮件行                                                  */
+  /* ------------------------------------------------------------------ */
+  // 「プレビュー：下（スクロール）」模式下，列表和正文在同一个滚动容器里。
+  // 往下滚时：先把列表内部滚到让当前邮件成为最后一行，再把列表卡片设成 sticky，
+  // top 取负值，卡片往上滚到只剩这一行时停住，正文从它下面继续滚。
+  const sticky = { scroller: null, card: null, row: null, docked: false };
+  const isScrollable = (el) => /^(auto|scroll)$/.test(getComputedStyle(el).overflowY);
+
+  const undock = () => {
+    const c = sticky.card;
+    if (c) {
+      c.classList.remove('ymx-stick', 'ymx-stuck');
+      c.style.removeProperty('top');
+    }
+    sticky.docked = false;
+  };
+
+  const onOuterScroll = () => {
+    const { scroller: S, card, row } = sticky;
+    if (!S || !card || !row || !row.isConnected || !card.isConnected) return;
+    if (S.scrollTop <= 0) {
+      sticky.docked = false;
+      toggle(card, 'ymx-stuck', false);
+      return;
+    }
+    if (!sticky.docked) {
+      sticky.docked = true;
+      let inner = row.parentElement;
+      while (inner && inner !== card && !(isScrollable(inner) && inner.scrollHeight > inner.clientHeight + 1)) inner = inner.parentElement;
+      if (inner && isScrollable(inner)) {
+        inner.scrollTop += row.getBoundingClientRect().bottom - inner.getBoundingClientRect().bottom;
+      }
+      const offset = row.getBoundingClientRect().top - card.getBoundingClientRect().top;
+      card.style.setProperty('top', `${-Math.round(offset)}px`, 'important');
+      card.classList.add('ymx-stick');
+    }
+    const top = parseFloat(card.style.top) || 0;
+    toggle(card, 'ymx-stuck', card.getBoundingClientRect().top <= S.getBoundingClientRect().top + top + 1);
+  };
+
+  const ensureSticky = () => {
+    const card = document.querySelector('.ymx-listcard');
+    const preview = document.querySelector('[data-cy="mailPreviewArea"]');
+    const row = document.querySelector('tr[data-cy="mailListItem"].ymx-sel');
+    let S = card && card.parentElement;
+    while (S && S !== document.body && !isScrollable(S)) S = S.parentElement;
+    const ok = settings.stickyRow && card && preview && row && S && S !== document.body && S.contains(preview) &&
+      // 「右」模式（预览在列表旁边）不处理
+      preview.getBoundingClientRect().left < card.getBoundingClientRect().right - 2;
+    if (!ok) {
+      undock();
+      sticky.row = null;
+      return;
+    }
+    if (S !== sticky.scroller) {
+      if (sticky.scroller) sticky.scroller.removeEventListener('scroll', onOuterScroll);
+      S.addEventListener('scroll', onOuterScroll, { passive: true });
+      sticky.scroller = S;
+    }
+    if (card !== sticky.card) { undock(); sticky.card = card; }
+    if (row !== sticky.row) {
+      sticky.row = row;
+      undock();
+      if (S.scrollTop > 0) onOuterScroll();
+    }
+  };
+
   /* ------------------------------------------------------------------ */
   /* 设置面板                                                             */
   /* ------------------------------------------------------------------ */
@@ -985,7 +1058,7 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
           style: `background:${c}`, onclick: () => update({ accent: k }),
         })))),
       h('div', { class: 'ymx-row' }, h('div', { class: 'ymx-lbl' }, t('density')), seg('density', ['comfy', 'compact'])),
-      h('div', { class: 'ymx-row' }, toggleRow('hideAds'), toggleRow('hidePromo'), toggleRow('avatars'), toggleRow('icons')),
+      h('div', { class: 'ymx-row' }, toggleRow('hideAds'), toggleRow('hidePromo'), toggleRow('avatars'), toggleRow('icons'), toggleRow('stickyRow')),
       h('div', { class: 'ymx-row' }, h('div', { class: 'ymx-lbl' }, t('lang')), langSel),
       h('div', { class: 'ymx-foot' }, h('button', { type: 'button', onclick: () => update(Object.assign({}, DEFAULTS)) }, t('reset'))),
     );
@@ -1047,6 +1120,7 @@ html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="ra
     tagStates();
     tagIcons();
     tagMenus();
+    ensureSticky();
     document.querySelectorAll('iframe[data-cy="htmlMail"]').forEach((f) => {
       rescueMailText(f);
       if (!f.dataset.ymxLoad) { f.dataset.ymxLoad = '1'; f.addEventListener('load', () => rescueMailText(f)); }
