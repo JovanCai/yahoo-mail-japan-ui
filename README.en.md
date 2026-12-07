@@ -4,7 +4,7 @@
 
 A userscript that gives Yahoo! Mail Japan (desktop web, `mail.yahoo.co.jp`) a clean, modern interface and removes every ad and promo on the page.
 
-**Install: [from GitHub](https://raw.githubusercontent.com/JovanCai/yahoo-mail-japan-ui/main/yahoo-mail-japan-ui.user.js)** (needs Tampermonkey or Violentmonkey)
+**Install: [GreasyFork](https://greasyfork.org/scripts/609514) (recommended) · [from GitHub](https://raw.githubusercontent.com/JovanCai/yahoo-mail-japan-ui/main/yahoo-mail-japan-ui.user.js)** (needs Tampermonkey or Violentmonkey)
 
 ## Features
 

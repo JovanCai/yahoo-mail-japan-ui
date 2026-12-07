@@ -4,12 +4,12 @@
 
 Yahoo!メール（PC版 `mail.yahoo.co.jp`）の見た目を、すっきりしたモダンなデザインに変えるユーザースクリプトです。画面上の広告や PR もすべて非表示にします。
 
-**インストール：[GitHub から直接インストール](https://raw.githubusercontent.com/JovanCai/yahoo-mail-japan-ui/main/yahoo-mail-japan-ui.user.js)**（事前に Tampermonkey または Violentmonkey が必要です）
+**インストール：[GreasyFork](https://greasyfork.org/ja/scripts/609514)（おすすめ） · [GitHub から直接インストール](https://raw.githubusercontent.com/JovanCai/yahoo-mail-japan-ui/main/yahoo-mail-japan-ui.user.js)**（事前に Tampermonkey または Violentmonkey が必要です）
 
 ## インストール方法
 
 1. ブラウザに拡張機能 [Tampermonkey](https://www.tampermonkey.net/) または [Violentmonkey](https://violentmonkey.github.io/) を入れます。
-2. 上のリンクを開き、表示された画面で「インストール」を押します。
+2. [GreasyFork のスクリプトページ](https://greasyfork.org/ja/scripts/609514)で「スクリプトをインストール」を押します。GitHub の直接インストール用リンクを開いて「インストール」を押しても構いません。
 3. Yahoo!メールを開き直すと反映されます。
 
 `@updateURL` を設定しているので、新しいバージョンは拡張機能が自動で更新します。
