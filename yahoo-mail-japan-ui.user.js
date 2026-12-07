@@ -4,7 +4,7 @@
 // @name:zh-CN   Yahoo!メール 新设计：去广告 + 现代界面 + 深色模式
 // @name:en      Yahoo! Mail Japan Redesign: no ads, modern UI, dark mode
 // @namespace    https://github.com/JovanCai/yahoo-mail-japan-ui
-// @version      1.1.1
+// @version      1.2.0
 // @description  Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:ja Yahoo!メール（PC版）をモダンなデザインに。一覧上部・右カラム・本文下・ヘッダーの広告とPRを非表示にし、すっきりしたカードUI、線画アイコン、ダークモード、アクセントカラー6色、表示密度の切り替えに対応。文字のコントラストはWCAG AA基準を満たすよう調整済み。
 // @description:zh-CN 把雅虎日本邮箱（mail.yahoo.co.jp）重新设计：去掉列表顶部、右侧栏、阅读区和顶栏的所有广告与推广，换成干净的现代界面和线性图标，支持深色模式、6 种强调色和两种密度，文字对比度达到 WCAG AA。
@@ -277,6 +277,31 @@
     pencil: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
     layout: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 11h17"/>',
+    // 工具栏和下拉菜单
+    reply: '<path d="M9.5 6L4 11.5l5.5 5.5"/><path d="M4.5 11.5H14a6 6 0 0 1 6 6V19"/>',
+    replyAll: '<path d="M8 6l-5 5.5 5 5.5"/><path d="M12.5 6L7 11.5l5.5 5.5"/><path d="M7.5 11.5H15a5.5 5.5 0 0 1 5.5 5.5V19"/>',
+    forward: '<path d="M14.5 6l5.5 5.5-5.5 5.5"/><path d="M19.5 11.5H10a6 6 0 0 0-6 6V19"/>',
+    attach: '<path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.4 3.4 0 0 1 4.8 4.8l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/>',
+    move: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.7l2 2.5h7.3A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M10 13.5h6M13.5 11l2.5 2.5-2.5 2.5"/>',
+    flag: '<path d="M5 21V4.5"/><path d="M5 4.5h11.5l-2 4 2 4H5"/>',
+    printer: '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14.5h10V21H7z"/>',
+    more: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
+    open: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
+    mailOpen: '<path d="M3.5 10l8.5-6 8.5 6v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 10l8.5 6 8.5-6"/>',
+    mailDot: '<path d="M13 5.5H5A1.5 1.5 0 0 0 3.5 7v10A1.5 1.5 0 0 0 5 18.5h14a1.5 1.5 0 0 0 1.5-1.5v-5.5"/><path d="M4 7l8 6 3-2.2"/><circle cx="18.5" cy="6" r="2.5"/>',
+    starOff: '<path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/><path d="M4 4l16 16"/>',
+    shieldCheck: '<path d="M12 3l7.5 3v5.5c0 4.5-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+    badge: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/><path d="M10 9l1.5 1.5L14.5 7.5"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    code: '<path d="M8.5 7L3.5 12l5 5"/><path d="M15.5 7l5 5-5 5"/>',
+    type: '<path d="M5 7V5h14v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
+    keyboard: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/>',
+    bellOff: '<path d="M8.6 4.5A6 6 0 0 1 18 9.5c0 3.2.8 5.3 1.6 6.5H11"/><path d="M6.2 7.2A6 6 0 0 0 6 9.5c0 3.2-.8 5.3-1.6 6.5H15"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/><path d="M3 3l18 18"/>',
+    ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+    userPlus: '<circle cx="9.5" cy="8" r="3.5"/><path d="M3 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/>',
+    filter: '<path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    blank: '',
   };
   const iconUrl = (body) => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
@@ -284,6 +309,7 @@
   };
   const ICON_CSS = Object.entries(ICONS)
     .map(([k, v]) => `[data-ymx-icon="${k}"]{--ymx-mask:${iconUrl(v)};}`).join('\n');
+  const FOLDER_MASK = iconUrl(ICONS.folder);
 
   /* ------------------------------------------------------------------ */
   /* 基础样式                                                             */
@@ -426,14 +452,16 @@ html[data-ymx-promo="hide"] .ymx-subbar.ymx-moved{ display:none !important; }
 .ymx-listwrap{ background:transparent !important; padding:0 12px 12px 0 !important; box-sizing:border-box; }
 .ymx-listcard{
   background:var(--y-surface) !important; border-radius:var(--y-radius) !important;
-  box-shadow:var(--y-shadow) !important; overflow:hidden !important; border:1px solid var(--y-border) !important;
+  box-shadow:var(--y-shadow) !important; border:1px solid var(--y-border) !important;
 }
 .ymx-splitter{ background:transparent !important; border:0 !important; }
 .ymx-splitter:hover{ background:color-mix(in srgb,var(--y-accent) 25%,transparent) !important; }
 [data-cy="mailPreviewArea"]{
   background:var(--y-surface) !important; border-radius:var(--y-radius) !important;
-  box-shadow:var(--y-shadow) !important; border:1px solid var(--y-border) !important; overflow:hidden;
+  box-shadow:var(--y-shadow) !important; border:1px solid var(--y-border) !important;
 }
+/* 注意：卡片上不能加 overflow:hidden。它们是 flex 子元素，加了以后最小高度变成 0，
+   阅读区会被压扁、正文滚动不了。圆角靠内部背景透明来保证。 */
 [data-cy="mailPreviewArea"] > article{ background:transparent !important; }
 
 /* ---------- 邮件列表 ---------- */
@@ -507,9 +535,80 @@ html[data-ymx-icons="on"] .ymx-sidebar li > label[data-ymx-icon="main"]::before,
 html[data-ymx-icons="on"] .ymx-sidebar li > label[data-ymx-icon="promo"]::before{ width:15px; height:15px; margin-left:18px; margin-right:9px; opacity:.85; }
 html[data-ymx-icons="on"] .ymx-toolbar [data-ymx-icon="layout"]::before{ margin-right:4px; }
 
+/* ---------- 工具栏按钮 ---------- */
+.ymx-toolbar > ul:first-child{ display:flex !important; align-items:center; gap:2px; }
+.ymx-toolbar > ul:first-child > li{ padding:0 !important; margin:0 !important; height:auto !important; display:flex !important; align-items:center; }
+.ymx-toolbar > ul:first-child > li::before, .ymx-toolbar > ul:first-child > li::after{ display:none !important; }
+.ymx-toolbar button.ymx-tbtn{
+  display:inline-flex !important; align-items:center !important; gap:6px; height:32px !important;
+  padding:0 10px !important; border-radius:8px !important; font-size:13px !important; line-height:1 !important;
+  color:var(--y-text-2) !important; white-space:nowrap;
+}
+.ymx-toolbar button.ymx-tbtn:hover{ background:var(--y-hover) !important; color:var(--y-text) !important; }
+.ymx-toolbar button.ymx-tbtn svg{ width:10px !important; height:10px !important; margin:0 !important; opacity:.7; }
+html[data-ymx-icons="on"] .ymx-toolbar button.ymx-tbtn::before{ width:16px; height:16px; margin:0; }
+/* 返信 + ▼ 合成一个分段按钮 */
+.ymx-toolbar > ul:first-child > li.ymx-split{ border:1px solid var(--y-border) !important; border-radius:9px !important; background:var(--y-surface) !important; margin-right:6px !important; overflow:hidden; }
+.ymx-toolbar > ul:first-child > li.ymx-split > button{ border-radius:0 !important; height:30px !important; }
+.ymx-toolbar > ul:first-child > li.ymx-split > button.ymx-caret{
+  width:28px !important; padding:0 !important; border-left:1px solid var(--y-border) !important;
+  display:inline-flex !important; align-items:center; justify-content:center; color:var(--y-text-2) !important;
+}
+.ymx-toolbar > ul:first-child > li.ymx-split > button.ymx-caret:hover{ background:var(--y-hover) !important; }
+.ymx-toolbar > ul:first-child > li.ymx-split > button.ymx-caret svg{ width:10px !important; height:10px !important; }
+
+/* ---------- 下拉菜单 ---------- */
+.ReactModal__Content.ymx-menu{
+  padding:6px !important; min-width:220px !important; border-radius:12px !important;
+  border:1px solid var(--y-border) !important; background:var(--y-surface) !important;
+  box-shadow:0 10px 30px rgba(15,23,42,.14), 0 2px 6px rgba(15,23,42,.06) !important;
+}
+.ymx-menu .ymx-menu-group{ border:0 !important; margin:0 !important; padding:0 !important; }
+.ymx-menu .ymx-menu-group + .ymx-menu-group,
+.ymx-menu .ymx-menu-group ~ .ymx-menu-group{ border-top:1px solid var(--y-border) !important; margin-top:6px !important; padding-top:6px !important; }
+.ymx-menu .ymx-menu-item{
+  display:flex !important; align-items:center !important; gap:10px; min-height:34px !important; height:auto !important;
+  padding:0 10px !important; border-radius:8px !important; color:var(--y-text) !important; cursor:pointer;
+  background:transparent !important; box-sizing:border-box;
+}
+.ymx-menu .ymx-menu-item > span:first-of-type{ flex:1 1 auto; font-size:13.5px !important; color:inherit !important; line-height:1.3 !important; display:flex; align-items:center; gap:6px; }
+.ymx-menu .ymx-menu-item:hover{ background:var(--y-hover) !important; }
+.ymx-menu .ymx-menu-item:active{ background:var(--y-accent-soft) !important; }
+.ymx-menu .ymx-menu-item:focus-visible{ outline:2px solid var(--y-accent) !important; outline-offset:-2px; }
+html[data-ymx-icons="on"] .ymx-menu .ymx-menu-item::before{ width:16px; height:16px; margin:0; color:var(--y-text-2); background-color:var(--y-text-2); }
+html[data-ymx-icons="on"] .ymx-menu .ymx-menu-item[data-ymx-icon="blank"]::before{ background-color:transparent; }
+.ymx-menu .ymx-kbd{
+  flex:none; margin-left:16px; padding:3px 6px; min-width:12px; text-align:center;
+  font:600 11px/1 ui-monospace,"SFMono-Regular",Consolas,monospace !important;
+  color:var(--y-muted) !important; background:var(--y-surface-2) !important;
+  border:1px solid var(--y-border) !important; border-radius:5px; white-space:nowrap;
+}
+
 /* ---------- 弹窗 ---------- */
 html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !important; border-color:var(--y-border) !important; color:var(--y-text); }
 .ReactModal__Content{ border-radius:12px !important; box-shadow:0 12px 40px rgba(0,0,0,.18) !important; }
+.ReactModal__Content[aria-label]{ border-radius:16px !important; }
+.ReactModal__Content[aria-label] button{ border-radius:8px !important; }
+/* 「移動」等对话框里的文件夹列表 */
+.ReactModal__Content label:has(> span > input[type="radio"]){
+  display:flex !important; align-items:center !important; gap:10px; min-height:36px; height:auto !important;
+  padding:0 10px !important; margin:1px 0; border-radius:8px; cursor:pointer; box-sizing:border-box; color:var(--y-text) !important;
+}
+.ReactModal__Content label:has(> span > input[type="radio"]):hover{ background:var(--y-hover) !important; }
+.ReactModal__Content label:has(> span > input[type="radio"]:checked){ background:var(--y-accent-soft) !important; }
+.ReactModal__Content label:has(> span > input[type="radio"]:checked) *{ color:var(--y-accent-ink) !important; font-weight:600; }
+.ReactModal__Content label:has(> span > input[type="radio"]:focus-visible){ outline:2px solid var(--y-accent); outline-offset:-2px; }
+html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="radio"]){
+  width:18px !important; height:18px !important; flex:none; background-color:var(--y-text-2);
+  --ymx-mask:${FOLDER_MASK};
+  -webkit-mask:var(--ymx-mask) center/contain no-repeat; mask:var(--ymx-mask) center/contain no-repeat;
+}
+html[data-ymx-icons="on"] .ReactModal__Content label:has(> span > input[type="radio"]:checked) > span:first-child{ background-color:var(--y-accent-ink); }
+html[data-ymx-icons="on"] .ReactModal__Content label > span:has(> input[type="radio"]) > span{ display:none !important; }
+.ReactModal__Content div:has(> div > label > span > input[type="radio"]){ border-radius:10px !important; border-color:var(--y-border) !important; }
+[data-cy="modalMoveButton"]{ background:var(--y-accent) !important; color:#fff !important; border:0 !important; font-weight:600 !important; padding:0 18px !important; min-height:34px; }
+[data-cy="modalMoveButton"]:hover:not(:disabled){ filter:brightness(1.08); }
+[data-cy="modalMoveButton"]:disabled{ background:var(--y-hover) !important; color:var(--y-muted) !important; }
 
 /* ---------- 设置面板 ---------- */
 #ymx-gear{
@@ -630,16 +729,63 @@ html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !i
 
 
   // host：放新图标的元素；svg：要替换掉的原图标
+  // svg 为 null 时只加新图标（用于原来只有文字的按钮、菜单项）
   const setIcon = (host, svg, name) => {
-    if (!host || !svg || !ICONS[name]) return;
+    if (!host || !(name in ICONS)) return;
     if (host.dataset.ymxIcon !== name) {
-      const w = svg.getAttribute('width') || svg.getBoundingClientRect().width || 18;
-      host.style.setProperty('--ymx-ic', `${parseFloat(w)}px`);
-      const mr = getComputedStyle(svg).marginRight;
-      if (mr && mr !== '0px') host.style.setProperty('--ymx-icm', mr);
+      if (svg) {
+        const w = svg.getAttribute('width') || svg.getBoundingClientRect().width || 18;
+        host.style.setProperty('--ymx-ic', `${parseFloat(w)}px`);
+        const mr = getComputedStyle(svg).marginRight;
+        if (mr && mr !== '0px') host.style.setProperty('--ymx-icm', mr);
+      }
       host.dataset.ymxIcon = name;
     }
-    if (!svg.classList.contains('ymx-orig-icon')) svg.classList.add('ymx-orig-icon');
+    if (svg && !svg.classList.contains('ymx-orig-icon')) svg.classList.add('ymx-orig-icon');
+  };
+
+  // 工具栏上只有文字的按钮
+  const TOOLBAR_TEXT_ICON = { 返信: 'reply', 移動: 'move', 削除: 'trash', 報告: 'flag', 印刷: 'printer', その他: 'more' };
+  // 下拉菜单项（按文字开头匹配）
+  const MENU_ICON = [
+    ['全員に返信', 'replyAll'], ['返信', 'reply'],
+    ['添付ファイルとして転送', 'attach'], ['そのまま転送', 'forward'], ['転送', 'forward'],
+    ['開く', 'open'], ['印刷', 'printer'],
+    ['既読にする', 'mailOpen'], ['未読にする', 'mailDot'],
+    ['スター追加', 'star'], ['スター削除', 'starOff'],
+    ['AIなりすまし判定', 'shieldCheck'], ['認証情報を表示', 'badge'],
+    ['詳細ヘッダーを表示', 'list'], ['メールのソースを表示', 'code'], ['エンコード', 'type'],
+    ['キーボードショートカット', 'keyboard'], ['メール配信を解除', 'bellOff'],
+    ['Fromアドレスを受信拒否', 'ban'], ['Fromアドレスを連絡先に登録', 'userPlus'],
+    ['Fromアドレスを条件にフィルタ', 'filter'], ['カレンダーに登録', 'calendar'],
+    ['迷惑メール報告', 'spam'], ['迷惑メールではない', 'inbox'], ['削除', 'trash'], ['移動', 'move'],
+  ];
+  const SHORTCUT_RE = /^(?:(?:Shift|Ctrl|Alt|Enter|Esc|Del|Delete|Tab|[A-Z0-9#!/?])(?:\s*\+\s*)?)+$/;
+
+  // 下拉菜单（ReactModal，没有 aria-label）：加样式类、图标和快捷键样式
+  const tagMenus = () => {
+    document.querySelectorAll('.ReactModal__Content').forEach((m) => {
+      const items = m.querySelectorAll('div[tabindex="0"]');
+      if (!items.length || m.getAttribute('aria-label')) return;
+      mark(m, 'ymx-menu');
+      const groups = new Set();
+      let anyIcon = false;
+      const plan = [];
+      items.forEach((it) => {
+        groups.add(it.parentElement);
+        const spans = [...it.children].filter((c) => c.tagName === 'SPAN');
+        const label = (spans[0] ? spans[0].textContent : it.textContent).trim();
+        const hit = MENU_ICON.find(([k]) => label.startsWith(k));
+        if (hit) anyIcon = true;
+        plan.push([it, hit ? hit[1] : 'blank']);
+        mark(it, 'ymx-menu-item');
+        const last = spans[spans.length - 1];
+        if (spans.length > 1 && last && SHORTCUT_RE.test(last.textContent.trim())) mark(last, 'ymx-kbd');
+      });
+      groups.forEach((g) => mark(g, 'ymx-menu-group'));
+      // 同一个菜单里只要有一项能配上图标，其余项留出同样的空位，保证文字对齐
+      if (anyIcon && settings.icons) plan.forEach(([it, name]) => setIcon(it, null, name));
+    });
   };
 
   const SYSTEM_FOLDER_ICON = { 1: 'inbox', 11: 'star', 3: 'draft', 2: 'sent', 6: 'spam', 4: 'trash' };
@@ -678,12 +824,53 @@ html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !i
     }
     const tb = document.querySelector('.ymx-toolbar');
     if (tb) {
+      const ul = tb.querySelector(':scope > ul');
+      if (ul) {
+        ul.querySelectorAll('button').forEach((btn) => {
+          const name = TOOLBAR_TEXT_ICON[btn.textContent.trim()];
+          if (name) { setIcon(btn, null, name); mark(btn, 'ymx-tbtn'); }
+        });
+        const caret = ul.querySelector('button[title="返信・転送メニューを開く"]');
+        if (caret) { mark(caret, 'ymx-caret'); mark(caret.parentElement, 'ymx-split'); }
+      }
       tb.querySelectorAll('button[title="設定"], button[title="表示メニューを開く"]').forEach((b) => {
         const svg = b.querySelector('svg');
         // 只换主图标，右上角的小红点（另一个 svg）保留
         setIcon(b, svg, b.title === '設定' ? 'gear' : 'layout');
       });
     }
+  };
+
+  // HTML 邮件（同源 iframe）：没有明确指定颜色的文字，如果和背景几乎同色（对比度 < 3），
+  // 改成黑或白里更清楚的那个。只改继承来的颜色，发件人写在元素上的颜色不动。
+  const rescueMailText = (frame) => {
+    let doc;
+    try { doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.body || doc.readyState === 'loading') return;
+    if (doc.body.dataset.ymxRescued) return;
+    doc.body.dataset.ymxRescued = '1';
+    const win = doc.defaultView;
+    const bgOf = (el) => {
+      for (; el && el.nodeType === 1; el = el.parentElement) {
+        const c = parseRgb(win.getComputedStyle(el).backgroundColor);
+        if (c && c.a > 0.5) return [c.r, c.g, c.b];
+      }
+      return [255, 255, 255];
+    };
+    const ratio = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const hasOwnColor = (el) => /(^|;)\s*color\s*:/i.test(el.getAttribute('style') || '') || el.hasAttribute('color');
+    doc.body.querySelectorAll('*').forEach((el) => {
+      if (hasOwnColor(el)) return;
+      const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!hasText) return;
+      const c = parseRgb(win.getComputedStyle(el).color);
+      if (!c) return;
+      const fg = [c.r, c.g, c.b];
+      const bg = bgOf(el);
+      if (ratio(fg, bg) >= 3) return;
+      const best = ratio([255, 255, 255], bg) >= ratio([17, 17, 17], bg) ? '#ffffff' : '#111111';
+      el.style.setProperty('color', best, 'important');
+    });
   };
 
   // 文字头像：白字在浅色底上看不清，按原色相把底色压暗到对比度 ≥ 4.5
@@ -859,6 +1046,11 @@ html[data-ymx-theme="dark"] .ReactModal__Content{ background:var(--y-surface) !i
     tagLayout();
     tagStates();
     tagIcons();
+    tagMenus();
+    document.querySelectorAll('iframe[data-cy="htmlMail"]').forEach((f) => {
+      rescueMailText(f);
+      if (!f.dataset.ymxLoad) { f.dataset.ymxLoad = '1'; f.addEventListener('load', () => rescueMailText(f)); }
+    });
     ensureGear();
   };
   const schedule = () => {

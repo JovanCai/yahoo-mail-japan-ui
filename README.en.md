@@ -21,10 +21,14 @@ A userscript that gives Yahoo! Mail Japan (desktop web, `mail.yahoo.co.jp`) a cl
 - Message list and reading pane as rounded cards; round sender avatars
 - Selected mail gets an accent background and side bar; unread mail is bold with a dot
 - Larger subject and more line spacing in the reading pane
+- Toolbar buttons get icons; Reply and its ▼ become one split button
+- Reply / Report / More menus get icons, roomier rows and shortcut key chips
+- The Move dialog's folder list gets icons and a clear selected state
 - Consistent font stack and slim scrollbars
 
 **Readability**
 - All UI text meets a 4.5:1 contrast ratio (WCAG AA) in both light and dark themes
+- In HTML mail, text that nearly matches its background (contrast below 3:1, no explicit color) is switched to white or black
 - Sender initial avatars keep their hue but are darkened until white letters are readable
 - The header username adapts to its length: circle for 1–2 characters, pill for longer names, ellipsis with a tooltip when too long
 
